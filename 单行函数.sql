@@ -1,0 +1,88 @@
+SELECT 
+ABS(-123),ABS(32),SIGN(-23),SIGN(43),PI(),CEIL(32.32),CEILING(-43.23),FLOOR(32.32),
+FLOOR(-43.23),MOD(12,5)
+FROM DUAL;
+
+SELECT 
+ROUND(12.33),ROUND(12.343,2),ROUND(12.324,-1),TRUNCATE(12.66,1),TRUNCATE(12.66,-1)
+FROM DUAL;
+
+SELECT RAND(),RAND(),RAND(10),RAND(10),RAND(-1),RAND(-1)
+FROM DUAL;
+
+SELECT RADIANS(30),RADIANS(60),RADIANS(90),DEGREES(2*PI()),DEGREES(RADIANS(90))
+FROM DUAL;
+
+SELECT SIN(RADIANS(30)),COS(RADIANS(30)),DEGREES(ATAN(1))
+FROM DUAL;
+
+SELECT POW(2,3),EXP(3),LN(EXP(3)),LOG10(10),LOG2(4)
+FROM DUAL;
+
+SELECT BIN(9),HEX(13),OCT(13),CONV(13,10,2)
+FROM DUAL;
+
+
+#字符串函数
+SELECT ASCII('ABCDF'),CHAR_LENGTH('114514'),CHAR_LENGTH('你是一个一个一个'),LENGTH('114514'),
+LENGTH('你是一个一个一个')
+FROM DUAL;
+
+SELECT CONCAT('114514','你是','一个一个一个'),CONCAT_WS('-','114514','你是','一个一个一个')
+FROM DUAL;
+
+
+#注意：字符串索引从1开始！！！
+
+SELECT CURDATE(),CURTIME(),NOW(),UNIX_TIMESTAMP()
+FROM DUAL;
+
+SELECT YEAR(CURDATE()),MONTH(CURDATE()),DAY(CURDATE()),
+HOUR(CURTIME()),MINUTE(NOW()),SECOND(SYSDATE())
+FROM DUAL;
+
+SELECT TIME_TO_SEC(NOW())
+FROM DUAL;
+
+
+SELECT employee_id,last_name,salary,IF(salary>10000,'高工资','低工资') detail
+FROM employees;
+
+SELECT employee_id,last_name,salary,IFNULL(commission_pct,0) DAT
+FROM employees;
+
+SELECT employee_id,last_name,salary,
+CASE WHEN salary>=15000 THEN '1'
+WHEN salary>=10000 THEN '2'
+WHEN salary>=8000 THEN '3'
+WHEN salary>=5000 THEN '4'
+ELSE '5' END detail 
+FROM employees;
+
+#case xxx when xxx then xxx
+SELECT employee_id,last_name,salary,
+CASE salary WHEN 15000 THEN '1'
+WHEN 10000 THEN '2'
+WHEN 8000 THEN '3'
+WHEN 5000 THEN '4'
+ELSE '5' END detail 
+FROM employees;
+
+SELECT SHA('WQWW')
+FROM DUAL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

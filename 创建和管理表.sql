@@ -1,0 +1,278 @@
+
+#创建数据库 如果不存在会成功创建
+CREATE DATABASE IF NOT EXISTS HHH_L;
+#如果已经存在了不会报错但是不会再创建了
+CREATE DATABASE IF NOT EXISTS dbtest1 CHARACTER SET GBK;
+CREATE DATABASE IF NOT EXISTS TEST1 CHARACTER SET UTF8;
+CREATE DATABASE IF NOT EXISTS TEST2 CHARACTER SET GBK;
+#CHARACTER SET XXX  指定字符集为xxx
+
+
+SHOW DATABASES;#显示所有数据库
+SELECT DATABASE();#显示当前数据库
+SHOW CREATE DATABASE TEST1;#显示数据库创建信息
+SHOW TABLES;#显示当前数据库有的表
+SHOW TABLES FROM atguigudb;#显示指定数据库下的表
+USE TEST1;#切换当前数据库
+
+#修改数据库。。
+#数据库名不能改 即便改了也是创建新的一个数据库 然后把旧的数据都复制过去
+
+#修改数据库字符集
+ALTER DATABASE test1 CHARACTER SET gbk;
+
+#删除数据库
+DROP DATABASE IF EXISTS test2;
+
+#创建表
+CREATE TABLE IF NOT EXISTS MYTABLE(
+   ID INT,
+   EMP_NAME VARCHAR(15),
+   HIRE_TIME DATE
+);
+
+DESC MYTABLE;#显示表结构
+
+SHOW CREATE TABLE MYTABLE;#显示创建表结构 默认是和数据库的字符集一样
+SELECT * FROM MYTABLE;
+
+#基于已有表创建新的表  
+CREATE TABLE MYTABLE2
+AS 
+SELECT employee_id,last_name,salary
+FROM employees;
+
+SELECT * FROM MYTABLE2;
+
+CREATE TABLE IF NOT EXISTS MYTABLE3
+AS
+SELECT EMP1.employee_id EMPID,EMP1.last_name LASNA,DEP1.department_id DEPID,
+DEP1.department_name DEPNA
+FROM employees EMP1
+JOIN departments DEP1
+ON EMP1.department_id=DEP1.department_id;
+
+SELECT * FROM MYTABLE3;
+
+CREATE TABLE IF NOT EXISTS EMPCOPY
+AS
+SELECT *
+FROM employees;
+
+SELECT * FROM EMPCOPY;
+
+CREATE TABLE IF NOT EXISTS EMPBLANK
+AS
+SELECT *
+FROM employees
+WHERE 1=2;#不可能完成所有只有列名 但是没有数据
+
+SELECT * FROM EMPBLANK;
+
+#修改表
+#添加一个字段
+ALTER TABLE MYTABLE
+ADD SALARY DOUBLE(10,2);
+
+ALTER TABLE MYTABLE
+ADD PHOME_NUM VARCHAR(20) FIRST;
+
+DESC MYTABLE;
+#修改字段
+ALTER TABLE MYTABLE
+MODIFY PHOME_NUM VARCHAR(25) DEFAULT 'A';
+
+#重命名字段
+ALTER TABLE MYTABLE
+CHANGE PHOME_NUMB PHOME_NUM VARCHAR(30);
+
+#删除字段
+ALTER TABLE MYTABLE
+DROP COLUMN PHOME_NUM;
+ 
+#重命名表
+RENAME TABLE MYTABLE
+TO MYT;
+
+RENAME TABLE MYT
+TO MYTABLE;
+
+SHOW TABLES;
+#删除表
+DROP TABLE IF EXISTS mytable2;
+
+
+CREATE TABLE MYTABLE1
+AS
+SELECT employee_id,last_name
+FROM employees;
+
+
+#清空表
+
+SELECT *
+FROM MYTABLE1;
+
+TRUNCATE TABLE MYTABLE1;
+
+SHOW TABLES;
+
+CREATE TABLE MYTABLE
+AS
+SELECT employee_id,last_name,department_id
+FROM employees;
+
+#TRUNCATE TABLE 不可以回滚
+#DELETE FROM 可以回滚
+
+#DELETE 可以回滚
+COMMIT;
+
+SELECT *
+FROM MYTABLE;
+
+SET autocommit = FALSE;
+
+DELETE FROM MYTABLE;
+
+SELECT *
+FROM MYTABLE;
+
+ROLLBACK;
+
+SELECT *
+FROM MYTABLE;
+
+#TRUNCATE TABLE 不可回滚
+
+#练习
+
+#1. 创建数据库test01_office,指明字符集为utf8。并在此数据库下执行下述操作
+CREATE DATABASE TEST01_OFFICE CHARACTER SET UTF8;
+
+#2. 创建表dept01
+CREATE TABLE IF NOT EXISTS DEPT01(
+      ID INT(7),
+      NAME VARCHAR(10)
+);
+
+#3. 将表departments中的数据插入新表dept02中
+CREATE TABLE IF NOT EXISTS DEPT02
+AS 
+SELECT *
+FROM departments;
+
+#4. 创建表emp01
+CREATE TABLE IF NOT EXISTS EMP01(
+      ID INT(7),
+      FIRSTNAME VARCHAR(25),
+      LASTNAME VARCHAR (25),
+      DEP_ID INT(7)
+);
+
+#5. 将列last_name的长度增加到50
+ALTER TABLE EMP01
+MODIFY LASTNAME VARCHAR(50);
+#一开始用 if exists 出现了错误 
+#只有创建删除使用if exists 和 if not exists 注意一下！
+
+#6. 根据表employees创建emp02
+CREATE TABLE IF NOT EXISTS EMP02
+AS 
+SELECT * 
+FROM employees;
+
+#7. 删除表emp01
+DROP TABLE IF EXISTS EMP01;
+
+#8. 将表emp02重命名为emp01
+RENAME TABLE EMP02
+TO EMP01;
+
+#9.在表dept02和emp01中添加新列test_column，并检查所作的操作
+ALTER TABLE DEPT02 
+ADD TEST_COLUMN CHARACTER(20);
+
+SELECT * FROM DEPT02;#这里可以用DESC
+
+
+ALTER TABLE EMP01
+ADD TEST_COLUMN CHARACTER(20);
+
+SELECT * FROM EMP01;#DESC
+
+
+#10.直接删除表emp01中的列 department_id
+ALTER TABLE EMP01
+DROP  department_id;
+
+# 1、创建数据库 test02_market
+CREATE DATABASE IF NOT EXISTS TEST02_MARKET;
+
+SHOW DATABASES;
+
+# 2、创建数据表 customers
+CREATE TABLE IF NOT EXISTS CUSTOMERS(
+            C_NUM INT(7),
+            C_NAME CHARACTER(50),
+            C_CONTACT CHARACTER(50),
+            C_CITY CHARACTER(50),
+            C_BIRTH DATE
+);
+
+DESC CUSTOMERS;
+
+#3、将 c_contact 字段移动到 c_birth 字段后面  
+#MODIFY
+ALTER TABLE CUSTOMERS
+MODIFY C_CONTACT CHARACTER(50) AFTER C_BIRTH; 
+
+## 4、将 c_name 字段数据类型改为 varchar(70)
+ALTER TABLE CUSTOMERS
+MODIFY C_CONTACT CHARACTER(70);
+
+# 5、将c_contact字段改名为c_phone
+ALTER TABLE CUSTOMERS
+CHANGE C_CONTACT C_PHONE CHARACTER(70);
+
+# 6、增加c_gender字段到c_name后面，数据类型为char(1)
+ALTER TABLE CUSTOMERS
+ADD C_GENDER CHAR(1) AFTER C_NAME;
+
+# 7、将表名改为customers_info
+RENAME TABLE CUSTOMERS
+TO CUSTOMERS_INFO;
+
+# 8、删除字段c_city
+ALTER TABLE CUSTOMERS_INFO
+DROP C_CITY;
+
+DESC CUSTOMERS_INFO;
+
+
+#总结：
+#对组进行操作 drop rename create ..
+#对字段 操作  alter 组  drop,add,modify,change
+
+#查看 数据库的表 show tables from xxxx
+#查看 表中字段  DESC XXX
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
